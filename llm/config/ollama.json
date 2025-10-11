@@ -1,0 +1,122 @@
+{
+  "name": "interview-assistant-ollama",
+  "version": "1.0.0",
+  "description": "学习助手本地 LLM 配置",
+  "config": {
+    "baseUrl": "http://localhost:11434",
+    "timeout": 30000,
+    "retries": 3,
+    "defaultModel": "llama2",
+    "fallbackModel": "mistral",
+    "models": {
+      "llama2": {
+        "name": "llama2",
+        "displayName": "Llama 2",
+        "description": "Meta 的通用对话模型，适合学习场景",
+        "size": "3.8GB",
+        "recommended": true,
+        "parameters": {
+          "temperature": 0.7,
+          "top_p": 0.9,
+          "max_tokens": 2048,
+          "repeat_penalty": 1.1
+        }
+      },
+      "codellama": {
+        "name": "codellama",
+        "displayName": "Code Llama",
+        "description": "专门用于代码相关学习的模型",
+        "size": "3.8GB",
+        "recommended": true,
+        "parameters": {
+          "temperature": 0.3,
+          "top_p": 0.9,
+          "max_tokens": 2048,
+          "repeat_penalty": 1.1
+        }
+      },
+      "mistral": {
+        "name": "mistral",
+        "displayName": "Mistral",
+        "description": "轻量级快速响应模型",
+        "size": "4.1GB",
+        "recommended": true,
+        "parameters": {
+          "temperature": 0.7,
+          "top_p": 0.9,
+          "max_tokens": 2048,
+          "repeat_penalty": 1.1
+        }
+      },
+      "qwen": {
+        "name": "qwen",
+        "displayName": "Qwen",
+        "description": "优秀的中文支持模型",
+        "size": "4.4GB",
+        "recommended": false,
+        "parameters": {
+          "temperature": 0.7,
+          "top_p": 0.9,
+          "max_tokens": 2048,
+          "repeat_penalty": 1.1
+        }
+      },
+      "llava": {
+        "name": "llava",
+        "displayName": "LLaVA",
+        "description": "多模态视觉-语言模型，支持图像理解和分析",
+        "size": "4.0GB",
+        "recommended": true,
+        "multimodal": true,
+        "parameters": {
+          "temperature": 0.7,
+          "top_p": 0.9,
+          "max_tokens": 2048,
+          "repeat_penalty": 1.1
+        }
+      },
+      "bakllava": {
+        "name": "bakllava",
+        "displayName": "BakLLaVA",
+        "description": "改进的多模态模型，更好的中文支持",
+        "size": "4.0GB",
+        "recommended": true,
+        "multimodal": true,
+        "parameters": {
+          "temperature": 0.7,
+          "top_p": 0.9,
+          "max_tokens": 2048,
+          "repeat_penalty": 1.1
+        }
+      },
+      "qwen-vl": {
+        "name": "qwen-vl",
+        "displayName": "Qwen-VL",
+        "description": "阿里云多模态模型，优秀的中文图像理解能力",
+        "size": "4.0GB",
+        "recommended": true,
+        "multimodal": true,
+        "parameters": {
+          "temperature": 0.7,
+          "top_p": 0.9,
+          "max_tokens": 2048,
+          "repeat_penalty": 1.1
+        }
+      }
+    },
+    "systemPrompts": {
+      "interview": "你是一个专业的学习助手，帮助用户进行学习准备和练习。请提供专业、有用的建议和反馈。",
+      "coding": "你是一个编程学习助手，专门帮助用户准备技术学习。请提供准确的代码示例和解释。",
+      "general": "你是一个友好的AI助手，帮助用户解答各种问题。",
+      "vision": "你是一个专业的图像分析助手，能够理解和分析图像内容。请详细描述图像中的内容，包括物体、场景、人物、文字等，并提供相关的分析和见解。",
+      "multimodal": "你是一个多模态AI助手，能够同时处理文本和图像信息。请根据用户提供的图像和问题，提供准确、详细的分析和回答。"
+    },
+    "hardware": {
+      "minMemory": "8GB",
+      "recommendedMemory": "16GB",
+      "minVRAM": "4GB",
+      "recommendedVRAM": "8GB",
+      "supportedGPU": ["NVIDIA", "AMD", "Intel"]
+    }
+  }
+}

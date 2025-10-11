@@ -1,0 +1,62 @@
+{
+  "name": "interview-assistant-ollama-config",
+  "version": "1.0.0",
+  "description": "学习助手 Ollama 配置文件",
+  "config": {
+    "modelsPath": "D:\\interview_assistant\\llm\\models",
+    "baseUrl": "http://localhost:11434",
+    "timeout": 30000,
+    "retries": 3,
+    "defaultModel": "llava:7b",
+    "fallbackModel": "mistral:7b",
+    "visionModels": {
+      "llava:7b": {
+        "name": "llava:7b",
+        "displayName": "LLaVA 7B",
+        "description": "多模态视觉-语言模型，支持图像理解和分析",
+        "size": "4.0GB",
+        "recommended": true,
+        "multimodal": true,
+        "parameters": {
+          "temperature": 0.7,
+          "top_p": 0.9,
+          "max_tokens": 2048,
+          "repeat_penalty": 1.1
+        }
+      },
+      "bakllava:7b": {
+        "name": "bakllava:7b",
+        "displayName": "BakLLaVA 7B",
+        "description": "改进的多模态模型，更好的中文支持",
+        "size": "4.0GB",
+        "recommended": true,
+        "multimodal": true,
+        "parameters": {
+          "temperature": 0.7,
+          "top_p": 0.9,
+          "max_tokens": 2048,
+          "repeat_penalty": 1.1
+        }
+      },
+      "qwen-vl:7b": {
+        "name": "qwen-vl:7b",
+        "displayName": "Qwen-VL 7B",
+        "description": "阿里云多模态模型，优秀的中文图像理解能力",
+        "size": "4.0GB",
+        "recommended": true,
+        "multimodal": true,
+        "parameters": {
+          "temperature": 0.7,
+          "top_p": 0.9,
+          "max_tokens": 2048,
+          "repeat_penalty": 1.1
+        }
+      }
+    },
+    "systemPrompts": {
+      "vision": "你是一个专业的图像分析助手，能够理解和分析图像内容。请详细描述图像中的内容，包括物体、场景、人物、文字等，并提供相关的分析和见解。",
+      "multimodal": "你是一个多模态AI助手，能够同时处理文本和图像信息。请根据用户提供的图像和问题，提供准确、详细的分析和回答。",
+      "interview": "你是一个专业的学习助手，帮助用户进行学习准备和练习。请提供专业、有用的建议和反馈。"
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "name": "interview-assistant",
+  "version": "1.0.0",
+  "description": "学习助手桌面应用",
+  "main": "dist-electron/main.js",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:vite\" \"npm run dev:electron:direct\" --kill-others-on-fail --prefix-colors \"cyan,magenta\"",
+    "dev:simple": "concurrently \"npm run dev:vite\" \"npm run dev:electron:direct\" --prefix-colors \"cyan,magenta\"",
+    "dev:full": "concurrently \"npm run llm:start\" \"npm run dev:vite\" \"npm run dev:electron:direct\" --kill-others-on-fail --prefix-colors \"green,cyan,magenta\"",
+    "dev:with-llm": "concurrently \"npm run llm:start\" \"npm run dev\" --kill-others-on-fail --prefix-colors \"green,blue\"",
+    "dev:smart": "node scripts/start-dev-with-llm.js",
+    "start": "npm run dev:smart",
+    "start:all": "npm run dev:full",
+    "dev:vite": "vite",
+    "dev:electron": "npm run build:electron && wait-on http://127.0.0.1:5173 --timeout 10000 && cross-env NODE_ENV=development npx electron dist-electron/main.js",
+    "dev:electron:direct": "npm run build:electron && cross-env NODE_ENV=development npx electron dist-electron/main.js",
+    "build": "npm run build:vite && npm run build:electron",
+    "build:vite": "vite build",
+    "build:electron": "tsc -p electron/tsconfig.json",
+    "preview": "vite preview",
+    "setup:ollama": "node scripts/setup-ollama.js",
+    "ollama:start": "node scripts/start-ollama.js",
+    "ollama:stop": "node scripts/stop-ollama.js",
+    "llm:start": "node llm/scripts/ollama-service.js start",
+    "llm:stop": "node llm/scripts/ollama-service.js stop",
+    "llm:restart": "node llm/scripts/ollama-service.js restart",
+    "llm:status": "node llm/scripts/ollama-service.js status",
+    "llm:logs": "node llm/scripts/ollama-service.js logs",
+    "llm:install": "node llm/scripts/install-models.js",
+    "llm:install-vision": "node llm/scripts/install-vision-models.js",
+    "llm:setup-local": "node llm/scripts/setup-ollama-local.js",
+    "llm:install-llava": "node llm/scripts/install-llava.js",
+    "llm:list": "ollama list",
+    "llm:quick-start": "node llm/scripts/quick-start.js",
+    "test:vision": "node scripts/test-vision-models.js",
+    "test:vision:ps1": "powershell -ExecutionPolicy Bypass -File scripts/test-vision-models.ps1",
+    "stop:all": "node scripts/stop-all.js",
+    "stop": "npm run stop:all",
+    "shutdown": "npm run stop:all",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "keywords": [
+    "interview",
+    "assistant",
+    "electron",
+    "react",
+    "typescript"
+  ],
+  "author": "Interview Assistant Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/react": "^18.2.45",
+    "@types/react-dom": "^18.2.18",
+    "@typescript-eslint/eslint-plugin": "^6.14.0",
+    "@typescript-eslint/parser": "^6.14.0",
+    "@vitejs/plugin-react": "^4.0.0",
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3",
+    "electron": "^28.1.0",
+    "electron-builder": "^24.9.1",
+    "eslint": "^8.55.0",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-react-refresh": "^0.4.5",
+    "typescript": "^5.3.3",
+    "vite": "^4.5.0",
+    "wait-on": "^7.2.0"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.11.1",
+    "@emotion/styled": "^11.11.0",
+    "@mui/icons-material": "^5.15.1",
+    "@mui/material": "^5.15.1",
+    "@reduxjs/toolkit": "^2.0.1",
+    "axios": "^1.12.2",
+    "idb": "^8.0.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-dropzone": "^14.2.3",
+    "react-markdown": "^10.1.0",
+    "react-redux": "^9.0.4",
+    "react-router-dom": "^6.20.1",
+    "rehype-highlight": "^7.0.2",
+    "remark-gfm": "^4.0.1"
+  },
+  "build": {
+    "appId": "com.interviewassistant.app",
+    "productName": "学习助手",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "dist-electron/**/*",
+      "dist/**/*",
+      "ollama/**/*"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  }
+}
